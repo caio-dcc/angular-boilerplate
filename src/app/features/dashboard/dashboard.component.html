@@ -1,0 +1,48 @@
+<!-- Dashboard -->
+<div class="dashboard-page">
+  <!-- Header com saudação -->
+  <div class="dashboard-header">
+    <div class="header-info">
+      <h1 class="page-title">
+        <mat-icon class="title-icon">dashboard</mat-icon>
+        Dashboard
+      </h1>
+      <p class="welcome-text">
+        Bem-vindo(a), <strong>{{ authService.userName() }}</strong>. Aqui está o resumo do sistema.
+      </p>
+    </div>
+  </div>
+
+  <!-- Grid de Métricas -->
+  <div class="metrics-grid">
+    @for (metrica of metricas(); track metrica.titulo) {
+      <a [routerLink]="metrica.rota" class="metric-card-link">
+        <mat-card class="metric-card" [class]="'card-' + metrica.cor">
+          <div class="card-icon-container" [class]="'icon-' + metrica.cor">
+            <mat-icon>{{ metrica.icone }}</mat-icon>
+          </div>
+          <div class="card-content">
+            <span class="metric-value">{{ metrica.valor }}</span>
+            <span class="metric-title">{{ metrica.titulo }}</span>
+            <span class="metric-desc">{{ metrica.descricao }}</span>
+          </div>
+        </mat-card>
+      </a>
+    }
+  </div>
+
+  <!-- Ações Rápidas -->
+  <div class="quick-actions">
+    <h2 class="section-title">Ações Rápidas</h2>
+    <div class="actions-row">
+      <a mat-raised-button routerLink="/leads" class="action-btn action-leads" id="btn-go-leads">
+        <mat-icon>people</mat-icon>
+        Ver Painel de Leads
+      </a>
+      <button mat-raised-button class="action-btn action-refresh" id="btn-dashboard-refresh">
+        <mat-icon>refresh</mat-icon>
+        Atualizar Dados
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,12 +1,16 @@
-import { Component, signal } from '@angular/core';
+/**
+ * @ComponentPurpose Componente raiz da aplicação Angular.
+ * @DataFlow Renderiza o Router Outlet principal que carrega o MainLayoutComponent.
+ * @StylePalette Sem estilos próprios — delegados ao MainLayoutComponent.
+ */
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
+  standalone: true,
   imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
+  template: '<router-outlet></router-outlet>',
+  styles: [':host { display: block; height: 100%; }']
 })
-export class App {
-  protected readonly title = signal('lead-manager');
-}
+export class AppComponent {}

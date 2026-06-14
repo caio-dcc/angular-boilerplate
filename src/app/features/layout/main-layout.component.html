@@ -1,0 +1,74 @@
+<!-- Main Layout: Sidebar fixa + Router Outlet -->
+<div class="layout-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <mat-icon class="sidebar-logo">gavel</mat-icon>
+      <span class="sidebar-title">Lead Manager</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <!-- Dashboard (primeiro item) -->
+      <a mat-button
+         routerLink="/dashboard"
+         routerLinkActive="active-link"
+         class="nav-item"
+         id="nav-dashboard">
+        <mat-icon>dashboard</mat-icon>
+        <span class="nav-label">Dashboard</span>
+      </a>
+
+      <!-- Leads -->
+      <a mat-button
+         routerLink="/leads"
+         routerLinkActive="active-link"
+         class="nav-item"
+         id="nav-leads">
+        <mat-icon>people</mat-icon>
+        <span class="nav-label">Leads</span>
+      </a>
+
+      <!-- Documentos -->
+      <a mat-button
+         routerLink="/documents"
+         routerLinkActive="active-link"
+         class="nav-item"
+         id="nav-documents">
+        <mat-icon>description</mat-icon>
+        <span class="nav-label">Documentos</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <!-- Usuário logado -->
+      <div class="user-info">
+        <mat-icon class="user-avatar">account_circle</mat-icon>
+        <span class="user-name">{{ authService.userName() }}</span>
+      </div>
+
+      <!-- Logout -->
+      <button mat-button
+              class="nav-item logout-item"
+              (click)="onLogout()"
+              matTooltip="Sair do sistema"
+              id="btn-logout">
+        <mat-icon>logout</mat-icon>
+        <span class="nav-label">Sair</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    <mat-toolbar class="top-toolbar">
+      <span class="toolbar-title">Sistema de Captação de Leads</span>
+      <span class="toolbar-spacer"></span>
+      <mat-icon class="toolbar-icon" matTooltip="Notificações">notifications</mat-icon>
+      <span class="toolbar-user">{{ authService.userName() }}</span>
+    </mat-toolbar>
+
+    <div class="content-area">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

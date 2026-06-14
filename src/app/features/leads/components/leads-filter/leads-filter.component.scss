@@ -1,0 +1,51 @@
+/**
+ * @StylePalette Amarelo (#FBC02D) botão atualizar | Marrom (#4E342E) textos
+ */
+
+$primary: #4E342E;
+$accent: #FBC02D;
+
+.filter-container {
+  margin-bottom: 20px;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-field {
+  min-width: 260px;
+
+  mat-icon[matPrefix] {
+    color: $primary;
+    margin-right: 8px;
+  }
+}
+
+.refresh-btn {
+  background-color: $accent !important;
+  color: $primary !important;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  height: 48px;
+  padding: 0 24px !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease;
+
+  mat-icon {
+    margin-right: 6px;
+  }
+
+  &:hover {
+    background-color: #e0a800 !important;
+    box-shadow: 0 2px 8px rgba(#FBC02D, 0.35);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}

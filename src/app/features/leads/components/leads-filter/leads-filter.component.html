@@ -1,0 +1,23 @@
+<!-- Filtros de Leads -->
+<div class="filter-container" [formGroup]="filterForm()">
+  <div class="filter-row">
+    <mat-form-field appearance="outline" class="filter-field" id="filter-tipo">
+      <mat-label>Tipo de Processo</mat-label>
+      <mat-select formControlName="tipoProcesso" (selectionChange)="onFilterChange()">
+        @for (tipo of tiposProcesso; track tipo.value) {
+          <mat-option [value]="tipo.value">{{ tipo.label }}</mat-option>
+        }
+      </mat-select>
+      <mat-icon matPrefix>filter_list</mat-icon>
+    </mat-form-field>
+
+    <button mat-raised-button
+            class="refresh-btn"
+            (click)="onRefreshClick()"
+            matTooltip="Atualizar lista de processos"
+            id="btn-refresh">
+      <mat-icon>refresh</mat-icon>
+      Atualizar
+    </button>
+  </div>
+</div>

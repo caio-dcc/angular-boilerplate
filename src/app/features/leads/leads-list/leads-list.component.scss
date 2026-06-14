@@ -1,0 +1,81 @@
+/**
+ * @StylePalette Marrom (#4E342E) títulos | Amarelo (#FBC02D) destaques | Branco (#FFF) cards
+ */
+
+$primary: #4E342E;
+$accent: #FBC02D;
+
+.leads-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+// ─── Page Header ──────────────────────────────────────
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.header-info {
+  flex: 1;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 28px;
+  font-weight: 700;
+  color: $primary;
+  margin: 0 0 6px;
+
+  .title-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+    color: $accent;
+  }
+}
+
+.page-subtitle {
+  color: #888;
+  font-size: 14px;
+  margin: 0;
+  padding-left: 44px;
+}
+
+// ─── Stats Card ───────────────────────────────────────
+.header-stats {
+  display: flex;
+  gap: 16px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 28px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid $accent;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: $primary;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #999;
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}

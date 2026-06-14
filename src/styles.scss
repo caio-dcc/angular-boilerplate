@@ -1,1 +1,153 @@
-/* You can add global styles to this file, and also import other style files */
+/**
+ * @ComponentPurpose Estilos globais da aplicação com tema Angular Material customizado.
+ * @DataFlow Define variáveis SASS, tema Material 3 customizado (Marrom/Amarelo),
+ *           e utilitários de layout.
+ * @StylePalette Marrom (#4E342E) primary | Amarelo (#FBC02D) accent | Branco (#FFF) background
+ */
+
+// ─── Angular Material Theme ──────────────────────────
+@use '@angular/material' as mat;
+
+// ─── SASS Variables ───────────────────────────────────
+$primary-brown: #4E342E;
+$accent-yellow: #FBC02D;
+$bg-white: #FFFFFF;
+$bg-surface: #F5F5F5;
+$text-primary: #333333;
+$text-secondary: #888888;
+
+// ─── Material Theme Configuration ─────────────────────
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$orange-palette,
+        tertiary: mat.$yellow-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+body {
+  color-scheme: light;
+  background-color: $bg-surface;
+  color: $text-primary;
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// ─── Global Resets & Utilities ────────────────────────
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+// ─── Global Component Overrides ───────────────────────
+.mat-mdc-form-field {
+  &.mat-focused {
+    .mat-mdc-floating-label {
+      color: $primary-brown !important;
+    }
+  }
+}
+
+.mat-mdc-select-panel {
+  border-radius: 8px !important;
+}
+
+// Scrollbar customizada
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $bg-surface;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba($primary-brown, 0.3);
+  border-radius: 4px;
+
+  &:hover {
+    background: rgba($primary-brown, 0.5);
+  }
+}
+
+// ─── Utility Classes ──────────────────────────────────
+.text-primary-brown {
+  color: $primary-brown !important;
+}
+
+.text-accent-yellow {
+  color: $accent-yellow !important;
+}
+
+.bg-primary-brown {
+  background-color: $primary-brown !important;
+}
+
+.bg-accent-yellow {
+  background-color: $accent-yellow !important;
+}
+
+// ─── Layout Utilities ─────────────────────────────────
+.d-flex { display: flex; }
+.flex-column { flex-direction: column; }
+.flex-row { flex-direction: row; }
+.flex-wrap { flex-wrap: wrap; }
+.justify-content-between { justify-content: space-between; }
+.justify-content-center { justify-content: center; }
+.justify-content-end { justify-content: flex-end; }
+.align-items-center { align-items: center; }
+.align-items-start { align-items: flex-start; }
+.align-items-end { align-items: flex-end; }
+.gap-1 { gap: 4px; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 16px; }
+.gap-4 { gap: 24px; }
+.w-100 { width: 100%; }
+.h-100 { height: 100%; }
+.m-0 { margin: 0; }
+.p-0 { padding: 0; }
+.p-1 { padding: 4px; }
+.p-2 { padding: 8px; }
+.p-3 { padding: 16px; }
+.p-4 { padding: 24px; }
+.mt-1 { margin-top: 4px; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 16px; }
+.mt-4 { margin-top: 24px; }
+.mb-1 { margin-bottom: 4px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-3 { margin-bottom: 16px; }
+.mb-4 { margin-bottom: 24px; }
+.text-center { text-align: center; }
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -8px;
+}
+
+.col { flex: 1; padding: 0 8px; }
+.col-6 { flex: 0 0 50%; max-width: 50%; padding: 0 8px; }
+.col-4 { flex: 0 0 33.333%; max-width: 33.333%; padding: 0 8px; }
+.col-3 { flex: 0 0 25%; max-width: 25%; padding: 0 8px; }
+.col-12 { flex: 0 0 100%; max-width: 100%; padding: 0 8px; }

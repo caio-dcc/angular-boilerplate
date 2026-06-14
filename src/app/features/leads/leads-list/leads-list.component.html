@@ -1,0 +1,36 @@
+<!-- Smart Component: Leads List -->
+<div class="leads-page">
+  <div class="page-header">
+    <div class="header-info">
+      <h1 class="page-title">
+        <mat-icon class="title-icon">people</mat-icon>
+        Painel de Leads
+      </h1>
+      <p class="page-subtitle">Processos judiciais recentes para captação de leads</p>
+    </div>
+    <div class="header-stats">
+      <div class="stat-card">
+        <span class="stat-value">{{ totalSignal() }}</span>
+        <span class="stat-label">Total de Processos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filtros (Dumb Component) -->
+  <app-leads-filter
+    [filterForm]="filterForm"
+    (filterChange)="onFilterChange($event)"
+    (refreshClick)="onRefresh()">
+  </app-leads-filter>
+
+  <!-- Tabela (Dumb Component) -->
+  <app-leads-table
+    [processos]="processosSignal()"
+    [total]="totalSignal()"
+    [pageSize]="pageSize()"
+    [pageIndex]="pageIndex()"
+    [carregando]="carregandoSignal()"
+    (whatsappClick)="onWhatsappClick($event)"
+    (pageChange)="onPageChange($event)">
+  </app-leads-table>
+</div>
